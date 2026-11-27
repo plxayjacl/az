@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a25">
+  <title>Premium Online Poker</title>
+  <style>
+    :root{
+      --bg:#101a25; --panel:#172635; --ink:#f5f1e9; --muted:#aab7c1;
+      --teal:#37c6b2; --copper:#c77b55; --line:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .page{min-height:100vh;overflow:hidden;position:relative;background:
+      radial-gradient(circle at 78% 22%,rgba(55,198,178,.14),transparent 30%),
+      radial-gradient(circle at 8% 90%,rgba(199,123,85,.12),transparent 30%),var(--bg)}
+    .topline{height:5px;background:linear-gradient(90deg,var(--teal),#d2b18a,var(--copper))}
+    header{max-width:1180px;margin:auto;padding:28px 28px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.2em;font-weight:800}
+    .brand-mark{width:34px;height:34px;border:1px solid rgba(55,198,178,.7);border-radius:10px;display:grid;place-items:center;color:var(--teal);font-size:19px}
+    .top-note{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+    main{max-width:1180px;margin:0 auto;padding:34px 28px 80px}
+    .hero{display:grid;grid-template-columns:.55fr 1.45fr;gap:30px;align-items:center;min-height:620px}
+    .eyebrow{display:flex;align-items:center;gap:11px;color:var(--teal);font-size:11px;letter-spacing:.24em;font-weight:800;text-transform:uppercase;margin-bottom:25px}
+    .eyebrow:before{content:"";width:30px;height:1px;background:var(--teal)}
+    h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px;font-weight:850;max-width:570px}
+    h1 span{color:var(--teal)}
+    .sub{font-size:17px;line-height:1.65;color:var(--muted);max-width:440px;margin:0 0 34px}
+    .cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:18px 27px;border-radius:7px;background:var(--teal);color:#09201f;font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 12px 35px rgba(55,198,178,.22);transition:transform .2s,box-shadow .2s}
+    .cta:hover{transform:translateY(-3px);box-shadow:0 17px 42px rgba(55,198,178,.3)}
+    .cta .arrow{font-size:20px;line-height:10px}
+    .micro{font-size:11px;color:#81919d;margin-top:17px;letter-spacing:.04em}
+    .visual{position:relative;min-height:540px;display:grid;place-items:center}
+    .halo{position:absolute;width:min(44vw,510px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(55,198,178,.18);box-shadow:0 0 0 28px rgba(55,198,178,.025),0 0 0 70px rgba(55,198,178,.018)}
+    .table{position:relative;width:min(100%,590px);height:370px;border-radius:48% / 43%;background:linear-gradient(145deg,#254c50,#102d35 55%,#0b2029);border:13px solid #283744;box-shadow:0 35px 70px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.12),inset 0 0 50px rgba(0,0,0,.55);transform:rotate(-8deg)}
+    .table:before{content:"";position:absolute;inset:16px;border:1px solid rgba(226,238,231,.28);border-radius:48% / 43%}
+    .table:after{content:"";position:absolute;inset:30px;border-radius:48% / 43%;background:repeating-linear-gradient(115deg,transparent 0 8px,rgba(255,255,255,.012) 9px 10px);pointer-events:none}
+    .center-cards{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%) rotate(2deg);display:flex;gap:8px}
+    .card{width:62px;height:91px;border-radius:7px;background:linear-gradient(145deg,#fffdf8,#e8e5dc);color:#172635;box-shadow:0 8px 18px rgba(0,0,0,.35);padding:8px;font-family:Georgia,serif;font-weight:bold;display:flex;flex-direction:column;justify-content:space-between;font-size:17px}
+    .card.red{color:#b84e4a;transform:translateY(-8px) rotate(-5deg)}
+    .card.black{transform:rotate(5deg)}
+    .card small{font-size:26px;align-self:center}
+    .chips{position:absolute;z-index:3;display:flex;gap:0;align-items:center}
+    .stack{width:48px;height:17px;border-radius:50%;background:repeating-linear-gradient(90deg,#d9e0df 0 5px,#263f48 5px 9px);border:3px solid #dbe2df;box-shadow:0 5px 0 #73858a,0 10px 0 #dbe2df,0 15px 0 #73858a,0 20px 10px rgba(0,0,0,.4)}
+    .chips.one{left:18%;top:59%;transform:rotate(15deg)}
+    .chips.two{right:18%;top:31%;transform:rotate(-12deg)}
+    .chips.two .stack{background:repeating-linear-gradient(90deg,#c77b55 0 5px,#633f38 5px 9px);border-color:#e0b08d;box-shadow:0 5px 0 #80513f,0 10px 0 #e0b08d,0 15px 0 #80513f,0 20px 10px rgba(0,0,0,.4)}
+    .dealer{position:absolute;z-index:3;left:68%;top:62%;width:43px;height:43px;border-radius:50%;background:#e9e5d9;color:#20323a;border:4px double #87959a;display:grid;place-items:center;font-size:10px;font-weight:900;transform:rotate(8deg)}
+    .floating-card{position:absolute;right:2%;top:1%;width:105px;height:150px;background:linear-gradient(145deg,#fffdf8,#e8e5dc);border-radius:10px;color:#b84e4a;box-shadow:0 22px 45px rgba(0,0,0,.4);transform:rotate(13deg);padding:12px;font:700 24px Georgia,serif}
+    .floating-card span{display:block;text-align:center;font-size:55px;margin-top:15px}
+    .glint{position:absolute;bottom:8%;left:8%;width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--copper),transparent);transform:rotate(-28deg)}
+    .bottom{border-top:1px solid var(--line);padding:24px 0 0;display:flex;justify-content:space-between;gap:20px;color:#84939e;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+    .bottom strong{color:#c7d2d8;font-weight:700}
+    @media(max-width:850px){
+      header{padding:22px 20px}.top-note{display:none}
+      main{padding:22px 20px 55px}.hero{grid-template-columns:1fr;gap:5px;min-height:0}
+      .copy{padding-top:24px;display:flex;align-items:center;justify-content:center}.visual{min-height:420px;grid-row:1}
+      .table{height:290px;width:min(100%,530px);border-width:10px}
+      .card{width:49px;height:73px;font-size:14px}.card small{font-size:21px}
+      .floating-card{width:78px;height:115px;font-size:18px}.floating-card span{font-size:40px}
+      h1{font-size:clamp(43px,10vw,68px)}
+      .sub{font-size:15px}
+    }
+    @media(max-width:480px){
+      .visual{min-height:330px;margin:0 -8px}
+      .table{height:225px;border-width:8px}
+      .table:before{inset:11px}.table:after{inset:22px}
+      .card{width:39px;height:59px;padding:5px;font-size:12px}.card small{font-size:17px}
+      .chips.one{left:13%;top:62%}.chips.two{right:12%;top:27%}
+      .stack{width:37px;height:13px}
+      .dealer{width:34px;height:34px;font-size:8px}
+      .floating-card{width:62px;height:91px;padding:8px;font-size:15px;right:0}
+      .floating-card span{font-size:31px;margin-top:8px}
+      .copy{padding-top:10px;display:flex;align-items:center;justify-content:center}
+      h1{font-size:43px}
+      .cta{width:100%;padding:18px}
+      .bottom{flex-direction:column;line-height:1.8}
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2704938816591826');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2704938816591826&ev=PageView&noscript=1"
+    alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <div class="page">
+    <div class="topline"></div>
+    <header aria-hidden="true"></header>
+    <main>
+      <section class="hero">
+        <div class="copy">
+          
+          <a class="cta" id="playNow" href="https://t.me/+r-V-K0lUnZRlYWVi" target="_blank" rel="noopener noreferrer">
+            İNDİ QOŞUL <span class="arrow">↗</span>
+          </a>
+          
+        </div>
+        <div class="visual" aria-label="Poker masası, oyun kartları və fişlər">
+          <div class="halo"></div>
+          <div class="table">
+            <div class="center-cards">
+              <div class="card red">A<small>♥</small>A</div>
+              <div class="card black">K<small>♠</small>K</div>
+              <div class="card red">Q<small>♦</small>Q</div>
+              <div class="card black">J<small>♣</small>J</div>
+              <div class="card red">10<small>♥</small>10</div>
+            </div>
+            <div class="chips one"><div class="stack"></div><div class="stack"></div></div>
+            <div class="chips two"><div class="stack"></div><div class="stack"></div></div>
+            <div class="dealer">D</div>
+          </div>
+          <div class="floating-card">A<span>♠</span></div>
+          <div class="glint"></div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+  <script>
+    document.getElementById('playNow').addEventListener('click', function () {
+      if (typeof fbq === 'function') fbq('track', 'Lead');
+    });
+  </script>
+</body>
+</html>
